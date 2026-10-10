@@ -222,7 +222,8 @@ int main(int, char**)
             ImGuiWindowFlags_NoDecoration |
             ImGuiWindowFlags_NoBringToFrontOnFocus |
             ImGuiWindowFlags_NoInputs |
-            ImGuiWindowFlags_NoMove
+            ImGuiWindowFlags_NoMove |
+            ImGuiWindowFlags_NoSavedSettings
         );
         ImGui::Image((ImTextureID)(intptr_t)bg_image_texture, bg_size);
         ImGui::End();
@@ -275,7 +276,8 @@ int main(int, char**)
         ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0);
         ImGui::Begin("Taskbar", nullptr,
             ImGuiWindowFlags_NoDecoration |
-            ImGuiWindowFlags_NoMove
+            ImGuiWindowFlags_NoMove |
+            ImGuiWindowFlags_NoSavedSettings
         );
         ImGui::Text("This is the taskbar");
         
