@@ -278,6 +278,17 @@ int main(int, char**)
             ImGuiWindowFlags_NoMove
         );
         ImGui::Text("This is the taskbar");
+        
+        // Taskbar - PWR button
+        ImGui::SameLine();
+        ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 100);
+        ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(255, 0, 0, 255));
+        if (ImGui::Button("PWR", ImVec2(TASKBAR_HEIGHT, TASKBAR_HEIGHT))) {
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
+        }
+        ImGui::PopStyleVar(1);
+        ImGui::PopStyleColor(1);
+
         ImGui::End();
         ImGui::PopStyleVar(2);
 
