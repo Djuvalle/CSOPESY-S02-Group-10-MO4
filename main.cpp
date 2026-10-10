@@ -266,6 +266,21 @@ int main(int, char**)
             ImGui::End();
         }
 
+        // Taskbar
+        const float TASKBAR_HEIGHT_RATIO = 0.1;
+        const float TASKBAR_HEIGHT = viewport->Size.y * TASKBAR_HEIGHT_RATIO;
+        ImGui::SetNextWindowPos(ImVec2(0, viewport->Pos.y + viewport->Size.y - TASKBAR_HEIGHT));
+        ImGui::SetNextWindowSize(ImVec2(viewport->Size.x, TASKBAR_HEIGHT + 2)); // Added more offset to fill the small gap
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, IMVEC2_ZERO);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0);
+        ImGui::Begin("Taskbar", nullptr,
+            ImGuiWindowFlags_NoDecoration |
+            ImGuiWindowFlags_NoMove
+        );
+        ImGui::Text("This is the taskbar");
+        ImGui::End();
+        ImGui::PopStyleVar(2);
+
         // Rendering
         ImGui::Render();
         int display_w, display_h;
