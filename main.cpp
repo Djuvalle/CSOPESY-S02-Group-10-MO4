@@ -217,12 +217,10 @@ int main(int, char**)
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
         ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
         ImGui::Begin("Desktop Background", nullptr,
-            ImGuiWindowFlags_NoCollapse |
+            ImGuiWindowFlags_NoDecoration |
             ImGuiWindowFlags_NoBringToFrontOnFocus |
-            ImGuiWindowFlags_NoTitleBar |
             ImGuiWindowFlags_NoInputs |
-            ImGuiWindowFlags_NoMove |
-            ImGuiWindowFlags_NoDecoration
+            ImGuiWindowFlags_NoMove
         );
         ImGui::Image((ImTextureID)(intptr_t)bg_image_texture, bg_size);
         ImGui::End();
