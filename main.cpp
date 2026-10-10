@@ -9,6 +9,7 @@
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
+#include <ctime>
 
 // [Win32] Our example includes a copy of glfw3.lib pre-compiled with VS2010 to maximize ease of testing and compatibility with old VS compilers.
 // To link with VS2010-era libraries, VS2015+ requires linking with legacy_stdio_definitions.lib, which we do using this pragma.
@@ -279,7 +280,25 @@ int main(int, char**)
             ImGuiWindowFlags_NoMove |
             ImGuiWindowFlags_NoSavedSettings
         );
-        ImGui::Text("This is the taskbar");
+        
+        // Taskbar - Real-time clock
+        // Note:    Making the text scale with the container has display issues
+        //          The time text will be displayed twice, unsure how to fix
+        //const float BASE_FONT_SIZE = ImGui::GetFontSize();
+        //const float TIME_TEXT_RATIO = 0.5;
+        //const float TIME_TEXT_HEIGHT = TASKBAR_HEIGHT * TIME_TEXT_RATIO;
+        //ImGui::SetWindowFontScale(TIME_TEXT_HEIGHT / BASE_FONT_SIZE);
+
+        ImGui::BeginChild("Real-time clock", ImVec2(TASKBAR_HEIGHT * 3, TASKBAR_HEIGHT), ImGuiChildFlags_None,
+            ImGuiWindowFlags_NoDecoration |
+            ImGuiWindowFlags_NoMove |
+            ImGuiWindowFlags_NoSavedSettings
+        );
+
+        time_t currentTime;
+        time(&currentTime);
+        ImGui::Text(ctime(&currentTime));        
+        ImGui::EndChild();
         
         // Taskbar - PWR button
         ImGui::SameLine();
