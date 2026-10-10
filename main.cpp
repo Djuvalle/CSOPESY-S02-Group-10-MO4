@@ -22,6 +22,8 @@
 #include "../libs/emscripten/emscripten_mainloop_stub.h"
 #endif
 
+const ImVec2 IMVEC2_ZERO = ImVec2(0, 0);
+
 static void glfw_error_callback(int error, const char* description)
 {
     fprintf(stderr, "GLFW Error %d: %s\n", error, description);
@@ -212,10 +214,10 @@ int main(int, char**)
         // Desktop Background
         ImGuiViewport* viewport = ImGui::GetMainViewport();
         ImVec2 bg_size = viewport->WorkSize;
-        ImGui::SetNextWindowPos(ImVec2(0, 0));
+        ImGui::SetNextWindowPos(IMVEC2_ZERO);
         ImGui::SetNextWindowSize(bg_size);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, IMVEC2_ZERO);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0);
         ImGui::Begin("Desktop Background", nullptr,
             ImGuiWindowFlags_NoDecoration |
             ImGuiWindowFlags_NoBringToFrontOnFocus |
