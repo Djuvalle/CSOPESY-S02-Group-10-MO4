@@ -173,7 +173,6 @@ int main(int, char**)
     IM_ASSERT(ret);
 
     // Main loop
-    bool open = true;
 #ifdef __EMSCRIPTEN__
     // For an Emscripten build we are disabling file-system access, so let's not attempt to do a fopen() of the imgui.ini file.
     // You may manually call LoadIniSettingsFromMemory() to load settings from your own storage.
@@ -217,7 +216,7 @@ int main(int, char**)
         ImGui::SetNextWindowSize(bg_size);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
         ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
-        ImGui::Begin("Desktop Background", &open,
+        ImGui::Begin("Desktop Background", nullptr,
             ImGuiWindowFlags_NoCollapse |
             ImGuiWindowFlags_NoBringToFrontOnFocus |
             ImGuiWindowFlags_NoTitleBar |
